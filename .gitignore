@@ -1,0 +1,16 @@
+credentials.py
+.env
+__pycache__/
+*.pyc
+*.pyo
+.commandcode/
+.pytest_cache/
+.ruff_cache/
+.venv/
+
+config.json
+state.json
+state.json.tmp
+data/
+
+firmware/*/arduino_secrets.h

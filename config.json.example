@@ -1,0 +1,35 @@
+{
+    "channels": {
+        "key": 0,
+        "car": 0
+    },
+    "key_rooms": [
+        "新2クラ",
+        "旧2クラ",
+        "1クラ",
+        "共用倉庫",
+        "共同倉庫"
+    ],
+    "cars": {
+        "clipper": "クリッパー",
+        "caravan": "キャラバン"
+    },
+    "sensor_api": {
+        "enabled": false,
+        "host": "0.0.0.0",
+        "port": 8080,
+        "stale_timeout_sec": 300,
+        "devices": {
+            "key-new2-01": {
+                "target_type": "key",
+                "target_name": "新2クラ",
+                "api_key_env": "SENSOR_KEY_NEW2_TOKEN"
+            },
+            "key-clipper-01": {
+                "target_type": "car",
+                "target_name": "クリッパー",
+                "api_key_env": "SENSOR_CLIPPER_TOKEN"
+            }
+        }
+    }
+}

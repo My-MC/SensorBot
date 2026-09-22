@@ -1,0 +1,21 @@
+services:
+  bot:
+    build: .
+    environment:
+      - BOT_TOKEN=${BOT_TOKEN}
+      - TZ=${TZ}
+      # 状態ファイルは data/ ボリュームへ永続化する
+      - STATE_FILE=/app/data/state.json
+      # /setup で保存するため config.json は書き込み可能でマウントする
+      - CONFIG_FILE=/app/config.json
+      - DISCORD_GUILD_ID=${DISCORD_GUILD_ID}
+      # センサー API キー（装置ごと。config.json の api_key_env と同名）
+      - SENSOR_KEY_NEW2_TOKEN=${SENSOR_KEY_NEW2_TOKEN}
+      - SENSOR_CLIPPER_TOKEN=${SENSOR_CLIPPER_TOKEN}
+    volumes:
+      - ./config.json:/app/config.json
+      - ./data:/app/data
+    ports:
+      # 部室 LAN からのみ到達させること（インターネットへ直接公開しない）
+      - "${SENSOR_API_PORT:-8080}:8080"
+    restart: unless-stopped
